@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Página de Upload</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='TelaEnv.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navbar horizontal -->
+<div class="navbar-horizontal">
+    <div class="navbar-left"></div>
+    <div class="navbar-right">
+        <a href="{{ url_for('pesquisar') }}">Pesquisar</a>
+        <a href="{{ url_for('perfil') }}">Perfil</a>
+        <a href="{{ url_for('cadastro') }}">Cadastro</a>
+    </div>
+</div>
+  <!-- Navbar vertical -->
+    <div class="main-container">
+    <ul>
+        <li><a class="active" href="{{ url_for('principal') }}">
+            <span class="material-symbols-outlined inicio">home</span> Início
+        </a></li>
+    
+        <li><a href="{{ url_for('ti') }}">
+            <span class="material-symbols-outlined ti">Android</span> TI
+        </a></li>
+    
+        <li><a href="{{ url_for('psicologia') }}">
+            <span class="material-symbols-outlined psicologia">cognition</span> Psicologia
+        </a></li>
+    
+        <li><a href="{{ url_for('medicina') }}">
+            <span class="material-symbols-outlined medicina">medical_services</span> Medicina
+        </a></li>
+    
+        <li><a href="{{ url_for('jornalismo') }}">
+            <span class="material-symbols-outlined jornalismo">Newsmode</span> Jornalismo
+        </a></li>
+    
+        <li><a href="{{ url_for('direito') }}">
+            <span class="material-symbols-outlined direito">gavel</span> Direito
+        </a></li>
+
+        <li><a href="{{ url_for('enviar_resumo_pagina') }}">
+            <span class="material-symbols-outlined enviar">News</span> Enviar Resumo
+        </a></li>
+    </ul>
+        <!--formulário cadastro-->
+        <div class="content-area">
+            <div class="container">
+                <form action="{{ url_for('enviar_resumo_arquivo') }}" method="post" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-25">
+                            <label for="titulo">Título</label>
+                        </div>
+                        <div class="col-75">
+                            <input type="text" id="titulo" name="titulo" placeholder="Título do resumo">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-25">
+                            <label for="tema">Tema</label>
+                        </div>
+                        <div class="col-75">
+                            <select id="tema" name="tema">
+                                <option value="ti">TI</option>
+                                <option value="medicina">Medicina</option>
+                                <option value="psicologia">Psicologia</option>
+                                <option value="direito">Direito</option>
+                                <option value="jornalismo">Jornalismo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-25">
+                            <label for="conteudo">Descrição</label>
+                        </div>
+                        <div class="col-75">
+                            <textarea id="conteudo" name="conteudo" placeholder="Escreva sobre o resumo.." style="height:200px"></textarea>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="col-25">
+                            <label for="arquivo">Arquivo PDF</label>
+                        </div>
+                        <div class="col-75">
+                            <input type="file" id="arquivo" name="arquivo" accept="application/pdf" required>
+                            <p style="font-size: 0.9rem; color: #666;">Máximo 10 MB</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <input type="submit" value="Enviar">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>   
+</body>
+</html>

@@ -1,0 +1,131 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background-color: #f5f5f5;
+  }
+  /* Navbar horizontal */
+  .navbar-horizontal {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background-color: white;
+    color: black;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: large;
+  }
+  
+  .navbar-right a {
+    text-decoration: none;
+    color: black;
+  }
+  /* Campo de pesquisa */
+  .search-form input[type="text"] {
+    width: 200px;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 14px;
+    background-image: url('searchicon.png'); /* opcional */
+    background-position: 10px center;
+    background-repeat: no-repeat;
+    padding-left: 35px;
+  }
+  /* Barra vertical */
+  ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    width: 250px;
+    height: calc(100vh - 70px);
+    position: fixed;
+    top: 70px;
+    left: 0;
+    background-color: white;
+    border-right: 1px solid #ddd;
+  }
+  
+  li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: black;
+    padding: 15px 20px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+  
+  li a.active {
+    background-color: #f0f0f0;
+    border-radius: 10px;
+  }
+  
+  li a:hover:not(.active) {
+    background-color: #f7f7f7;
+  }
+  /* Ícones personalizados */
+.material-symbols-outlined {
+    font-size: 30px;
+  }
+  .inicio { color: #f44336; }
+  .ti { color: #4caf50; }
+  .psicologia { color: hsl(187, 39%, 49%); }
+  .medicina { color: #e91e63; }
+  .jornalismo { color: hsl(313, 50%, 53%); }
+  .direito { color: #ff9800; }
+  .enviar { color: #3f51b5; }
+ /* Conteúdo geral */
+.main-container {
+  display: flex;
+  margin-top: 70px;
+}
+
+.resumos_centro {
+  margin-left: 270px;
+  padding: 40px;
+  flex-grow: 1;
+}
+/* Container de preferências */
+.preferencias-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+/* Cada botão de preferência */
+.preferencia {
+  width: 200px;
+  padding: 20px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.preferencia:hover {
+  background-color: #f7f7f7;
+  transform: scale(1.02);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+  

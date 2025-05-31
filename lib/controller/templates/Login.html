@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Página de Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='geral.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+<!-- Navbar horizontal -->
+<div class="navbar-horizontal">
+    <div class="navbar-right">
+        <a href="{{ url_for('pesquisar') }}">Pesquisar</a>
+        <a href="{{ url_for('perfil') }}">Perfil</a>
+        <a href="{{ url_for('cadastro') }}">Cadastro</a>
+    </div>
+</div>
+  <!-- Navbar vertical -->
+<div class="main-container">
+    <ul>
+        <li><a class="active" href="{{ url_for('principal') }}">
+            <span class="material-symbols-outlined inicio">home</span> Início
+        </a></li>
+    
+        <li><a href="{{ url_for('ti') }}">
+            <span class="material-symbols-outlined ti">Android</span> TI
+        </a></li>
+    
+        <li><a href="{{ url_for('psicologia') }}">
+            <span class="material-symbols-outlined psicologia">cognition</span> Psicologia
+        </a></li>
+    
+        <li><a href="{{ url_for('medicina') }}">
+            <span class="material-symbols-outlined medicina">medical_services</span> Medicina
+        </a></li>
+    
+        <li><a href="{{ url_for('jornalismo') }}">
+            <span class="material-symbols-outlined jornalismo">Newsmode</span> Jornalismo
+        </a></li>
+    
+        <li><a href="{{ url_for('direito') }}">
+            <span class="material-symbols-outlined direito">gavel</span> Direito
+        </a></li>
+
+        <li><a href="{{ url_for('enviar_resumo_pagina') }}">
+            <span class="material-symbols-outlined enviar">News</span> Enviar Resumo
+        </a></li>
+    </ul>
+</div>
+<!-- Formulário de login -->
+<div class="cadastro">   
+    <form method="POST" action="{{ url_for('login') }}">
+        <h1>Login</h1>
+        <input type="email" id="email" name="email" placeholder="E-mail" required><br>
+        <input type="password" id="senha" name="senha" placeholder="Senha" required><br>
+        <button type="submit">Entrar</button>
+        <p style="margin-top: 10px;">
+            Não tem uma conta? <a href="{{ url_for('cadastro') }}">Faça o cadastro</a>
+        </p>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página de Pesquisa</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='TelaTemas.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+  <!-- Navbar horizontal -->
+  <div class="navbar-horizontal">
+    <div class="navbar-right">
+        <a href="{{ url_for('pesquisar') }}">Pesquisar</a>
+      <a href="{{ url_for('perfil') }}">Perfil</a>
+      <a href="{{ url_for('cadastro') }}">Cadastro</a>
+    </div>
+  </div>
+  <!-- Navbar vertical -->
+  <ul>
+    <li><a class="active" href="{{ url_for('principal') }}">
+      <span class="material-symbols-outlined inicio">home</span> Início
+    </a></li>
+    <li><a href="{{ url_for('ti') }}">
+      <span class="material-symbols-outlined ti">Android</span> TI
+    </a></li>
+    <li><a href="{{ url_for('psicologia') }}">
+      <span class="material-symbols-outlined psicologia">cognition</span> Psicologia
+    </a></li>
+    <li><a href="{{ url_for('medicina') }}">
+      <span class="material-symbols-outlined medicina">medical_services</span> Medicina
+    </a></li>
+    <li><a href="{{ url_for('jornalismo') }}">
+      <span class="material-symbols-outlined jornalismo">newsmode</span> Jornalismo
+    </a></li>
+    <li><a href="{{ url_for('direito') }}">
+      <span class="material-symbols-outlined direito">gavel</span> Direito
+    </a></li>
+    <li><a href="{{ url_for('enviar_resumo_pagina') }}">
+      <span class="material-symbols-outlined enviar">news</span> Enviar Resumo
+    </a></li>
+  </ul>
+  <!--resumos-->
+  <div class="main-container">
+    <div class="resumos_centro">
+        <h1>{{ categoria }}</h1>
+        <div class="preferencias-container">
+            {% for resumo in resumos %}
+            <form action="{{ resumo.arquivo }}" method="get" target="_blank" style="display: inline;">
+                <button class="preferencia" type="submit">
+                    <span class="material-symbols-outlined ti">Computer</span> 
+                    <h2>{{ resumo.titulo }}</h2>
+                    <p>{{ resumo.conteudo[:100] }}...</p>
+                </button>
+            </form>
+        {% endfor %}
+        </div>
+    </div>
+    </div> 
+</body>
+</html>

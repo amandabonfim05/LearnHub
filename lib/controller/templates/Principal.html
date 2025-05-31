@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Sistema de Aprendizado</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='geral.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+<!-- Navbar horizontal -->
+<div class="navbar-horizontal">
+    <div class="navbar-right">
+        <a href="{{ url_for('pesquisar') }}">Pesquisar</a>
+        <a href="{{ url_for('perfil') }}">Perfil</a>
+        <a href="{{ url_for('cadastro') }}">Cadastro</a>
+    </div>
+</div>
+
+<div class="main-container">
+    <!-- Navbar vertical -->
+    <ul>
+        <li><a class="active" href="{{ url_for('principal') }}">
+            <span class="material-symbols-outlined inicio">home</span> Início
+        </a></li>
+        <li><a href="{{ url_for('ti') }}">
+            <span class="material-symbols-outlined ti">Android</span> TI
+        </a></li>
+        <li><a href="{{ url_for('psicologia') }}">
+            <span class="material-symbols-outlined psicologia">cognition</span> Psicologia
+        </a></li>
+        <li><a href="{{ url_for('medicina') }}">
+            <span class="material-symbols-outlined medicina">medical_services</span> Medicina
+        </a></li>
+        <li><a href="{{ url_for('jornalismo') }}">
+            <span class="material-symbols-outlined jornalismo">Newsmode</span> Jornalismo
+        </a></li>
+        <li><a href="{{ url_for('direito') }}">
+            <span class="material-symbols-outlined direito">gavel</span> Direito
+        </a></li>
+        <li><a href="{{ url_for('enviar_resumo_pagina') }}">
+            <span class="material-symbols-outlined enviar">News</span> Enviar Resumo
+        </a></li>
+    </ul>
+    <!-- Resumos recomendados -->
+    <div class="resumos_centro">
+        <h1>Resumos recomendados</h1>
+        <div class="preferencias-container">
+          {% for resumo, autor in resumos %}
+            <form action="{{ resumo.arquivo }}" method="get" target="_blank">
+              <button class="preferencia" type="submit">
+                <span class="material-symbols-outlined {{ resumo.categoria }}">
+                  {{ icones_por_categoria.get(resumo.categoria, "Description") }}
+                </span>
+                <h2>{{ resumo.titulo }}</h2>
+                <p>{{ resumo.conteudo[:100] }}...</p>
+                <p><small>por {{ autor.nome }} - {{ resumo.data_criacao.strftime('%d/%m/%Y') }}</small></p>
+              </button>
+            </form>
+          {% else %}
+            <p>Nenhuma recomendação no momento.</p>
+          {% endfor %}
+        </div>
+        <!-- Resumos por tema -->
+        {% for tema in ['medicina', 'direito', 'ti', 'psicologia', 'jornalismo'] %}
+            <h1>{{ tema.capitalize() }}</h1>
+            <div class="preferencias-container" id="{{ tema }}-resumos-container">
+            </div>
+        {% endfor %}
+    </div>
+</div>
+<script>
+    //ícones conforme a categoria
+const iconesPorCategoria = {
+    ti: "Computer",
+    psicologia: "Neurology",
+    medicina: "medical_services",
+    jornalismo: "Newsmode",
+    direito: "gavel"
+};
+
+async function carregarResumos(tema) {
+    const resposta = await fetch(`http://localhost:5000/resumos/${tema}`);
+    const resumos = await resposta.json();
+
+    const container = document.getElementById(`${tema}-resumos-container`);
+    container.innerHTML = "";
+
+    resumos.forEach(r => {
+        const form = document.createElement("form");
+        form.action = r.arquivo;
+        form.method = "get";
+        form.target = "_blank";
+        form.style.display = "inline";
+
+        const button = document.createElement("button");
+        button.className = "preferencia";
+        button.type = "submit";
+
+        const icone = iconesPorCategoria[r.categoria] || "Description";
+
+        button.innerHTML = `
+            <span class="material-symbols-outlined ${r.categoria}">${icone}</span> 
+            <h2>${r.titulo}</h2>
+            <p>${r.conteudo.substring(0, 100)}...</p>
+        `;
+
+        form.appendChild(button);
+        container.appendChild(form);
+    });
+}
+
+    const temas = ['medicina', 'direito', 'ti', 'psicologia', 'jornalismo'];
+    temas.forEach(tema => carregarResumos(tema));
+</script>
+</body>
+</html>

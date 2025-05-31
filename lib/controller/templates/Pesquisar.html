@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Sistema de Aprendizado</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='geral.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+ <!-- Navbar horizontal -->
+ <div class="navbar-horizontal">
+  <div class="navbar-right">
+    <form class="search-form" onsubmit="event.preventDefault(); buscarResumo();">
+      <input type="text" id="campo-pesquisa" placeholder="Pesquisar...">
+    </form>
+    <a href="{{ url_for('perfil') }}">Perfil</a>
+    <a href="{{ url_for('cadastro') }}">Cadastro</a>
+  </div>
+</div>
+
+<div class="main-container">
+    <!-- Navbar vertical -->
+    <ul>
+        <li><a class="active" href="{{ url_for('principal') }}">
+            <span class="material-symbols-outlined inicio">home</span> Início
+        </a></li>
+        <li><a href="{{ url_for('ti') }}">
+            <span class="material-symbols-outlined ti">Android</span> TI
+        </a></li>
+        <li><a href="{{ url_for('psicologia') }}">
+            <span class="material-symbols-outlined psicologia">cognition</span> Psicologia
+        </a></li>
+        <li><a href="{{ url_for('medicina') }}">
+            <span class="material-symbols-outlined medicina">medical_services</span> Medicina
+        </a></li>
+        <li><a href="{{ url_for('jornalismo') }}">
+            <span class="material-symbols-outlined jornalismo">Newsmode</span> Jornalismo
+        </a></li>
+        <li><a href="{{ url_for('direito') }}">
+            <span class="material-symbols-outlined direito">gavel</span> Direito
+        </a></li>
+        <li><a href="{{ url_for('enviar_resumo_pagina') }}">
+            <span class="material-symbols-outlined enviar">News</span> Enviar Resumo
+        </a></li>
+    </ul>
+
+    <div class="resumos_centro">
+      <!-- Resumos pesquisados -->
+      <h1>Resultados da pesquisa</h1>
+      <div class="preferencias-container" id="resultados-pesquisa"></div>
+      <!-- Resumos recomendados -->
+        <h1>Resumos recomendados</h1>
+        <div class="preferencias-container">
+            <button class="preferencia">
+                <span class="material-symbols-outlined ti">Computer</span> 
+                <h2>Fundamentos de<br> redes</h2>
+                <p>Princípios básicos que regem a interconexão de computadores e dispositivos.</p>
+            </button>
+
+            <button class="preferencia">
+                <span class="material-symbols-outlined ti">Computer</span> 
+                <h2>Segurança<br> da Informação</h2>
+                <p>A segurança da informação é a prática de proteger dados.</p>
+            </button>
+
+            <button class="preferencia">
+                <span class="material-symbols-outlined ti">Computer</span> 
+                <h2>Arquitetura de<br> Computadores</h2>
+                <p>Forma como os componentes de hardware de um computador são organizados. </p>
+            </button>
+
+            <button class="preferencia">
+                <span class="material-symbols-outlined psicologia">Neurology</span> 
+                <h2>Terapia<br> Comportamental</h2>
+                <p>Modificar comportamentos indesejados e promover comportamentos desejáveis.</p>
+            </button>
+        </div>
+        <!-- Resumos por tema -->
+        {% for tema in ['medicina', 'direito', 'ti', 'psicologia', 'jornalismo'] %}
+            <h1>{{ tema.capitalize() }}</h1>
+            <div class="preferencias-container" id="{{ tema }}-resumos-container">
+            </div>
+        {% endfor %}  
+    </div>
+</div>
+
+<script>
+    //ícones conforme a categoria
+const iconesPorCategoria = {
+    ti: "Computer",
+    psicologia: "Neurology",
+    medicina: "medical_services",
+    jornalismo: "Newsmode",
+    direito: "gavel"
+};
+
+async function carregarResumos(tema) {
+    const resposta = await fetch(`http://localhost:5000/resumos/${tema}`);
+    const resumos = await resposta.json();
+
+    const container = document.getElementById(`${tema}-resumos-container`);
+    container.innerHTML = "";
+
+    resumos.forEach(r => {
+        const form = document.createElement("form");
+        form.action = r.arquivo;
+        form.method = "get";
+        form.target = "_blank";
+        form.style.display = "inline";
+
+        const button = document.createElement("button");
+        button.className = "preferencia";
+        button.type = "submit";
+
+        const icone = iconesPorCategoria[r.categoria] || "Description";
+
+        button.innerHTML = `
+            <span class="material-symbols-outlined ${r.categoria}">${icone}</span> 
+            <h2>${r.titulo}</h2>
+            <p>${r.conteudo.substring(0, 100)}...</p>
+        `;
+
+        form.appendChild(button);
+        container.appendChild(form);
+    });
+}
+
+    const temas = ['medicina', 'direito', 'ti', 'psicologia', 'jornalismo'];
+    temas.forEach(tema => carregarResumos(tema));
+
+
+    async function buscarResumo() {
+    const termo = document.getElementById('campo-pesquisa').value;
+    if (!termo) return;
+
+    const resposta = await fetch(`/buscar_resumos_por_titulo?q=${encodeURIComponent(termo)}`);
+    const resumos = await resposta.json();
+
+    const container = document.getElementById("resultados-pesquisa");
+    container.innerHTML = ""; // Limpa resultados anteriores
+
+    resumos.forEach(r => {
+        const form = document.createElement("form");
+        form.action = r.arquivo;
+        form.method = "get";
+        form.target = "_blank";
+        form.style.display = "inline";
+
+        const button = document.createElement("button");
+        button.className = "preferencia";
+        button.type = "submit";
+
+        const icone = iconesPorCategoria[r.categoria] || "Description";
+
+        button.innerHTML = `
+            <span class="material-symbols-outlined ${r.categoria}">${icone}</span> 
+            <h2>${r.titulo}</h2>
+            <p>${r.conteudo.substring(0, 100)}...</p>
+        `;
+
+        form.appendChild(button);
+        container.appendChild(form);
+    });
+
+    if (resumos.length === 0) {
+        container.innerHTML = "<p>Nenhum resumo encontrado.</p>";
+    }
+}
+</script>
+</body>
+</html>
