@@ -1,122 +1,55 @@
-📒 Learning Management System
+# LearnHub — Plataforma de Resumos Acadêmicos
 
-This project is a learning management system where students can publish summaries and documents they have authored, organized by themes.
-All content is stored in a database. The system also uses a recommendation logic based on user preferences, suggesting summaries and documents that are likely of interest.
+> Sistema web onde estudantes publicam resumos e documentos em PDF organizados por área. A página inicial recomenda conteúdos de acordo com os temas que cada usuário mais publica.
 
-📖 Overview
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat&logo=sqlalchemy&logoColor=white)
 
-Main features of the system:
+## Funcionalidades
 
-User registration and login following LGPD and information security guidelines
+- **Cadastro e login** com senhas protegidas por hash (bcrypt) e sessões do Flask.
+- **Upload de resumos em PDF** (até 10 MB), com título, área, descrição e autor.
+- **Áreas:** TI, Psicologia, Medicina, Jornalismo e Direito, cada uma com sua própria página.
+- **Busca** de resumos por título.
+- **Recomendação:** a página inicial identifica as três áreas em que o usuário mais publica e mostra os resumos mais recentes de outros autores nessas áreas.
+- **Perfil** com foto e lista de resumos publicados.
 
-Publish summaries and documents in PDF format (up to 10MB) with title, theme, description, and author
+## Destaques técnicos
 
-Browse and search for content by theme or document name
+- Consulta de recomendação feita com agregação no SQLAlchemy (`GROUP BY` e `COUNT`), em vez de carregar tudo na memória.
+- Histórico de alterações do banco com **Flask-Migrate** (Alembic).
+- Limite de upload aplicado pelo próprio Flask (`MAX_CONTENT_LENGTH`).
+- Planejamento das telas e requisitos feito antes do código, com o trabalho organizado em um quadro no Trello.
 
-Recommendation system suggesting content based on user preferences
+## Como executar
 
-Organized development workflow using Trello: [Trello Board Link](https://trello.com/invite/b/680a3c6ef9fe3d508582bc66/ATTI849855f58c363f02d1c2086f48345afb81A2
- 95E4/ssistema-de-aprendizado)
+```bash
+pip install -r requirements.txt
+cd lib/controller
+python -c "from app import app, db; app.app_context().push(); db.create_all()"   # cria o banco SQLite
+python app.py                                                                     # http://127.0.0.1:5000/login
+```
 
-🛠️ Technologies Used
+## Estrutura
 
-Flask (Python)
+```
+lib/
+├── config/models.py        # modelos Usuario e Resumo (SQLAlchemy)
+└── controller/
+    ├── app.py              # rotas Flask
+    ├── templates/          # telas (login, cadastro, principal, áreas, envio, perfil)
+    └── static/             # CSS e uploads
+migrations/                 # histórico do banco (Alembic)
+```
 
-SQLite for database management
+---
 
-HTML, CSS, and JavaScript for frontend
+## 🇺🇸 English
 
-PDF file handling and storage
+**LearnHub is a web platform where students publish their study notes and PDF documents, organized by subject area.** It is built with Python, Flask, SQLAlchemy and SQLite. It includes registration and login with bcrypt-hashed passwords, PDF uploads of up to 10 MB, search by title, and a simple recommendation feed: the home page finds the three subjects a user publishes in most and shows the newest notes from other authors in those subjects. Database schema changes are versioned with Flask-Migrate (Alembic).
 
-🎯 Objectives
+---
 
-Allow students to publish and organize educational content
-
-Enable personalized content recommendations
-
-Ensure secure login and registration
-
-Provide an intuitive and responsive interface for browsing, uploading, and viewing documents
-
-📄 System Screens & Functionalities
-Login Screen
-
-Validate user credentials against the database
-
-Required fields: Email and Password
-
-Password length: 6–8 characters
-
-Display clear error messages for invalid input or failed login
-
-Responsive design @1024x728, white background, primary font: Roboto, secondary font: Open Sans
-
-Registration Screen
-
-Register new users with Name, Email, and Password
-
-Validate input and enforce unique, valid data
-
-Provide visual feedback for mandatory fields
-
-Ensure security against bots and SQL injection
-
-Main Screen
-
-Display a list of available themes with thumbnails
-
-Allow filtering by category or document name
-
-Show title, theme, upload date, and author
-
-Provide links to detailed content pages
-
-Handle loading errors gracefully
-
-Document Screen
-
-Display selected document details and PDF content
-
-Show author, theme, and upload date
-
-Ensure only authorized documents are displayed
-
-Maintain responsive and intuitive interface
-
-Upload Screen
-
-Allow users to submit new documents
-
-Required information: Theme, Author, Description, PDF file
-
-Display feedback on successful upload or errors
-
-Limit file size to 10MB
-
-Profile Screen
-
-Show user profile information: Name, Photo, Number of summaries posted
-
-Display uploaded summaries
-
-Ensure security and privacy of user data
-
-🚀 Future Improvements
-
-Enable document editing and deletion
-
-Implement advanced recommendation algorithms
-
-Add more themes and categories
-
-Integrate notifications for new content
-
-📬 Contact
-
-Developed by Amanda Bonfim
-
-GitHub: @amandabonfim05
-
-LinkedIn: www.linkedin.com/in/amanda-bonfim-9080b225b
-
-Email: amandabonfim05@gmail.com
+Desenvolvido por **[Amanda Bonfim](https://github.com/amandabonfim05)**

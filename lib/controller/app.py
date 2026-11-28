@@ -11,7 +11,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'c
 from models import db, Usuario, Resumo
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
-app.secret_key = 'sua_chave_secreta_aqui'  # importante para usar flash
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-only-troque-em-producao')  # usado pelas sessões e pelo flash
 
 app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024  
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
